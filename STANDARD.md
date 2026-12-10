@@ -16,6 +16,8 @@ The standard is maintained by the White Branch under the governance framework in
 
 ---
 
+> **Methodological Note:** References to autonomic or polyvagal states (*ventral*, *sympathetic*, *dorsal*) in this specification are used strictly as operational heuristics for autonomic arousal and regulatory capacity, grounded in HRV and cognitive workload metrics rather than direct neuroanatomical claims.
+
 ## Part I — Scope and Definitions
 
 ### 1.1 Scope
