@@ -82,6 +82,7 @@ The primary unvalidated hypothesis in this specification is whether a locally co
 | `CLINICAL-BRIDGE.md` | Psychophysiological rationale, safety margins, and Milestone 1 validation design |
 | `ARCHITECTURE.md` | Local data boundaries, session isolation, and state machine topology |
 | `SECURITY.md` | Threat model, cryptographic assumptions, and audit findings |
+| `docs/RESEARCH-PROPOSAL-M1.md` | Milestone 1 empirical validation protocol (`CV` vs. `RMSSD`) |
 | `docs/exploratory/` | Long-term conceptual notes and vision drafts |
 | `src/sal/` | Reference implementations (`cognitive_shield.py`, `cognitive_shield_v2.py`) |
 | `tests/` | Unit and integration test suite (`test_cognitive_shield.py`) |
