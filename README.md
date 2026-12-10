@@ -5,6 +5,7 @@
 [![Status: RFC Draft](https://img.shields.io/badge/Status-RFC_v0.2_Draft-blue.svg)](STANDARD.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
 [![Tests: 23 Passing](https://img.shields.io/badge/Tests-23_Passing-brightgreen.svg)](tests/test_cognitive_shield.py)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25031284.svg)](https://doi.org/10.5281/zenodo.25031284)
 
 ## Overview
 
@@ -92,6 +93,13 @@ The primary unvalidated hypothesis in this specification is whether a locally co
 ## Author & Context
 
 Developed by **Jhon Andry Marín Bravo** (Psychologist, Diploma in Neuropsychology) as an exploratory architecture bridging clinical neuropsychology, human factors, and privacy-by-design AI governance.
+
+
+## Citation
+
+If you reference this specification or software architecture in academic or technical work, please cite:
+
+> Marin Bravo, J. A. (2026). *Cortex Protocol: Reference Architecture and RFC Specification for Local Neurophysiological Data Governance in Human–AI Interaction* (v0.3.0-rfc). Zenodo. https://doi.org/10.5281/zenodo.25031284
 
 ## License
 

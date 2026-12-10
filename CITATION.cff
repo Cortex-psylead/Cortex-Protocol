@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this specification or reference implementation, please cite it as below."
 title: "Cortex Protocol: Reference Architecture and RFC Specification for Local Neurophysiological Data Governance in Human-AI Interaction"
 version: "0.3.0-rfc"
+doi: "10.5281/zenodo.25031284"
 date-released: 2026-12-09
 url: "https://github.com/Cortex-psylead/Cortex-Protocol"
 repository-code: "https://github.com/Cortex-psylead/Cortex-Protocol"
