@@ -276,7 +276,7 @@ Level 2, plus: KEROS hardware attestation, LOGOS cognitive integrity monitoring,
 ## Part V — Reference Implementation
 
 The reference implementation is maintained at:
-`https://github.com/Cortex-psylead/Cortex-OS-protocol`
+`https://github.com/Cortex-psylead/Cortex-Protocol`
 
 - `src/sal/cognitive_shield.py` — CORTEX (M0, Level 1)
 - `src/sal/cognitive_shield_v2.py` — CORTEX + LIMES + ETHOS (M1 preview, Level 2)
