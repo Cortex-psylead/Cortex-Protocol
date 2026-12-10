@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this specification or reference implementation, please cite it as below."
+title: "Cortex Protocol: Reference Architecture and RFC Specification for Local Neurophysiological Data Governance in Human-AI Interaction"
+version: "0.3.0-rfc"
+date-released: 2026-12-09
+url: "https://github.com/Cortex-psylead/Cortex-Protocol"
+repository-code: "https://github.com/Cortex-psylead/Cortex-Protocol"
+license: "GPL-3.0"
+authors:
+  - family-names: "Marin Bravo"
+    given-names: "Jhon Andry"
+    orcid: "https://orcid.org/0009-0002-2763-5949"
+keywords:
+  - neurotechnology
+  - human-ai-interaction
+  - biometric-privacy
+  - cognitive-ergonomics
+  - dynamic-consent
