@@ -256,6 +256,8 @@ Systems operating exclusively on non-biometric data are outside scope.
 
 ---
 
+**SHALL NOT:** Present CDI states, autonomic classifications, or protocol outputs as clinical diagnoses, psychopathological evaluations, or replacements for licensed clinical judgment.
+
 ## Part IV — Conformance Levels
 
 Conformance levels are defined per module. A system declares compliance at the module level.

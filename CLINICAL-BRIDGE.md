@@ -86,3 +86,15 @@ The following research forms the non-negotiable basis for the Cortex Clinical Mo
 4. **Independent Audit:** Rulesets are issued by authorized Governance Nodes, ensuring parameters are based on science, not profit.
 ---
 > *"The body keeps the score. The Protocol ensures the hardware respects the body."*
+
+
+---
+
+## Clinician Trust & Psychophysiological Safeguards
+
+To address documented concerns among mental health practitioners regarding AI systems in clinical and human-centered contexts (data privacy, algorithmic overreach, opaque decision-making, and non-consensual nudging), compliant implementations enforce four non-negotiable safeguards:
+
+1. **Zero Commercial Telemetry & Local Boundary Enforcement:** Physiological signals and derived state logs (`CDI`, `ETHOS`) SHALL NOT be transmitted to external servers or repurposed for engagement optimization, behavioral profiling, or commercial analytics.
+2. **Non-Diagnostic Operational Scope:** `CDI` alerts and operational regulation states (`SAFE`, `WARNING`, `BLOCKED`) are strictly interaction-safety and cognitive-load heuristics. They SHALL NOT be presented or interpreted as clinical diagnoses, psychiatric assessments, or substitutes for licensed human clinical judgment.
+3. **Human-Governed Clinical Thresholds:** Safety margins and intervention rules remain under explicit clinical governance and CANNOT be dynamically relaxed or overridden by the AI agent to prolong user engagement.
+4. **Epistemic Transparency & Revocable Consent:** Unvalidated proxy metrics (`CV` vs. `RMSSD`) are explicitly flagged pending Milestone 1 validation, and dynamic consent (`ETHOS`) suspends high-stakes requests during autonomic dysregulation while guaranteeing single-action user revocation.
