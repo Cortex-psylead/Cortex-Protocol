@@ -90,6 +90,10 @@ The primary unvalidated hypothesis in this specification is whether a locally co
 
 ---
 
+## Companion Specification: OpenCare-Consent
+
+- **[OpenCare-Consent (`OCC-SPEC-001`)](https://github.com/Cortex-psylead/OpenCare-Consent):** A standalone, discipline-agnostic open standard for clinical tool transparency and modular, revocable informed consent (available in printable paper sheets and JSON schemas). It complements `Cortex-Protocol` by translating autonomy, unbundled permissions, and prudence under cognitive/emotional load into practical clinical workflows.
+
 ## Author & Context
 
 Developed by **Jhon Andry Marín Bravo** (Psychologist, Diploma in Neuropsychology) as an exploratory architecture bridging clinical neuropsychology, human factors, and privacy-by-design AI governance.
