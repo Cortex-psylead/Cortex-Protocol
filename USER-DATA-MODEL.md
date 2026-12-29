@@ -11,6 +11,14 @@ User data in the Cortex Protocol follows three absolute principles:
 2. **Sovereign Encryption:** Any data that persists (user preferences, local learning weights) is encrypted using hardware-backed keys (Secure Enclave) that the Protocol cannot access without a direct user command.
 3. **Information over Data:** We store the *meaning* (e.g., "State: Flow") rather than the *measurement* (e.g., "Heart Rate: 85bpm").
 ---
+## 🚦 Human-Facing Contract: Three Everyday States
+
+Before exposing technical layers (`Transient`, `Tensor`, `Insight`) or BIDS-Physio details to implementers, every Cortex-compliant interface presents the user with three plain-language states:
+
+1. **Closed (Default):** Zero biological telemetry or cognitive/emotional state inference leaves the local device.
+2. **Just-in-Time (Scoped & Revocable):** Temporary, single-purpose access tied to an active session or task via [`OpenCare-Consent`](https://github.com/Cortex-psylead/OpenCare-Consent), revocable in one action.
+3. **Protective Pause:** When overload or elevated autonomic strain is detected, the gate introduces gentle friction before sensitive actions (new permissions, long terms, impulsive confirmations) without locking or punishing the user.
+
 ## 📐 Data Layers
 The protocol organizes information into three distinct, isolated layers:
 ### 1. The Transient Layer (Raw Signals)

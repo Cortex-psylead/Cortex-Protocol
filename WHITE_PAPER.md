@@ -23,6 +23,12 @@ The Cortex Protocol addresses all three.
 
 ---
 
+### 1.1 From Static Data to Continuous Biological Data (Neurorights)
+
+Conventional data-protection frameworks—including Colombia's **Ley 1581/2012** and the European **GDPR**—were built primarily for static, discrete records (name, ID, email, medical chart). Continuous physiological signals and real-time inferences of attention, fatigue, stress, or emotion operate differently: they expose how vulnerable or persuadable a person is *right now*.
+
+Cortex Protocol addresses this gap through a practical neurorights safeguard: **minimum answers instead of raw biometrics**. Rather than streaming raw waveforms to external platforms, the local gate enforces closed-by-default isolation and returns only the narrowest permitted output. *(Note: M0 uses HMAC-SHA256 with ephemeral session salt for obfuscation and integrity; formal Differential Privacy remains post-M1 roadmap.)*
+
 ## 2. Governance Architecture: The Triad
 
 The protocol is governed by three independent forces that ensure systemic balance. No single actor can unilaterally override the others.

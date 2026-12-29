@@ -12,6 +12,8 @@ Every agent seeking "Cortex-Certified" status must implement the hardware-agnost
 evidencia.
 
 ---
+> **Dual Role (Evidence Source vs. Beneficiary):** Clinical psychology and neuropsychology provide the *scientific evidence base* for how to protect human cognition and distinguish **sensor noise** from **human dysregulation** in CDI rules. However, the *beneficiary* is not only the patient in a clinic—it is any everyday citizen interacting with extractive apps or AI systems.
+
 ## 📐 The Governance Framework
 The protocol remains independent of specific hardware vendors, focusing on **compute capabilities** (GPU, NPU, DSP) rather than specific models.
 - **Clinical Basis:** Validated science behind the intervention.

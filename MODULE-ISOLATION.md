@@ -6,6 +6,8 @@ This document defines how the **Cortex Protocol** isolates Clinical Capability M
 ---
 ## 🧭 Design Philosophy: Zero-Trust Introspection
 
+> **Design Rule First, Hardware Hardening Second:** The *no cross-talk* invariant (e.g., an audio module cannot read heart-rate data) is mandatory **even in simple Profile 0 software implementations**. Hardware-backed isolation options (TEE, Secure Enclaves, ARMv9 CCA) are progressive enhancements as platform maturity grows—not prerequisites to comply.
+
 In a traditional OS, apps share system services freely. In the Cortex Protocol, every module is treated as an **untrusted component** by default, even after certification by an Ethical Governance Node.
 **The principle:** A compromised audio module must never be able to read HRV data. A compromised biometric module must never be able to inject audio. No exceptions. This is the technical enforcement of the **Sovereignty Abstraction Layer (SAL)**.
 
