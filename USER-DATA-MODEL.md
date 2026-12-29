@@ -21,7 +21,7 @@ The protocol organizes information into three distinct, isolated layers:
 - **Status:** **EPHEMERAL / ENCRYPTED.**
 - **Content:** Vectorized mathematical representations of the user's state. 
 - **Purpose:** Used by the **Acolyte** to understand intent and cognitive load without knowing the raw biological values.
-- **Privacy:** These tensors are processed using **Differential Privacy** to ensure no raw signal can be reconstructed.
+- **Privacy (M0 vs. Roadmap):** In the current **Milestone 0 (M0)** implementation, Phase B obfuscation uses **HMAC-SHA256 with an ephemeral session salt** (cryptographic obfuscation and integrity binding—not formal differential privacy). **Differential Privacy** with a calibrated privacy budget ($\varepsilon$) is planned exclusively for future population-level aggregation and federated training (*post-M1 roadmap*).
 ### 3. The Insight Layer (Sovereign History)
 - **Status:** **OPT-IN / PERSISTENT.**
 - **Content:** Derived clinical metrics (e.g., "Weekly Focus Trend", "Ventral Vagal Baseline").
@@ -39,7 +39,7 @@ The protocol organizes information into three distinct, isolated layers:
 
 ---
 ## 🛠️ Implementation for Contributors
-### 🔢 Tensor Conversion (The OpenMined Path)
+### 🔢 Tensor Conversion (Roadmap: The OpenMined Path — Post-M1)
 All modules must emit data in **Encapsulated Tensor** format. A module cannot send a raw integer representing "Heart Rate". It must send a normalized, differentially private vector that the Acolyte's neural engine can interpret.
 ### 🔑 Key Management
 The protocol utilizes the device's **Root of Trust**:

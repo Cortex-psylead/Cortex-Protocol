@@ -21,7 +21,7 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 * **Specific Objectives:**
   1. Compute time-aligned `CV` (Cortex SAL pipeline) and R–R interval `RMSSD` across standardized resting and cognitive-load windows.
   2. Quantify linear/rank correlation and Bland–Altman bias and 95% limits of agreement between `CV` and `RMSSD`.
-  3. Evaluate classification concordance (sensitivity, specificity, Cohen's $\kappa$) when mapping `CV` vs. `RMSSD` into operational regulation states (`FULL`, `LIMITED`, `NONE`).
+  3. Evaluate primary classification concordance for the `FULL` $\leftrightarrow$ `LIMITED` transition (sensitivity, specificity, weighted Cohen's $\kappa$) when mapping `CV` vs. `RMSSD`. Because genuine `NONE` states (extreme dysregulation) are expected to be rare in healthy adults during a 10-minute cognitive task, `NONE`-tier metrics will be reported strictly as **exploratory/descriptive** if sufficient prevalence is observed.
   4. Apply a pre-registered decision rule to retain `CV` or deprecate it in favor of direct `RMSSD` acquisition.
 
 ---
@@ -48,9 +48,10 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 
 ## 4. Statistical Analysis and Pre-Registered Decision Rule
 
-* **Correlation Analysis:** Pearson's $r$ (or Spearman's $ho$ under non-normality) across session and windowed `CV`–`RMSSD` pairs.
+* **Correlation Analysis:** Pearson's $r$ (or Spearman's $
+ho$ under non-normality) across session and windowed `CV`–`RMSSD` pairs.
 * **Agreement Analysis:** Bland–Altman plots assessing mean bias and 95% limits of agreement after z-score/scale normalization.
-* **State Classification Concordance:** Sensitivity, specificity, and weighted Cohen's $\kappa$ across `ETHOS` state tiers.
+* **State Classification Concordance:** Primary evaluation on the `FULL` $\leftrightarrow$ `LIMITED` transition (sensitivity, specificity, and weighted Cohen's $\kappa$). Evaluation of the `NONE` tier is **exploratory** due to expected class imbalance in a healthy adult sample.
 * **Pre-Registered Decision Criterion:** If correlation falls below $r = 0.60$ or Bland–Altman limits show clinically unacceptable dispersion, the `CV` proxy is formally deprecated in `CLINICAL-BRIDGE.md`, and compliant implementations are required to compute `RMSSD` directly from certified $\ge 250	ext{ Hz}$ cardiac sensors.
 
 ---
