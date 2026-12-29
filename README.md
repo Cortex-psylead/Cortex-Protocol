@@ -9,9 +9,25 @@
 
 ## Overview
 
-**Cortex Protocol** is an open-source reference architecture and technical specification (`CORE-STANDARD-001`) designed to enforce local privacy, cryptographic isolation, and psychophysiological safety boundaries when AI systems process human biometric signals.
+**Think of Cortex Protocol as the HTTPS padlock for your biology.**
 
-Rather than relying on cloud-level policy promises, the protocol defines an on-device middleware layer—the **Sovereignty Abstraction Layer (SAL)**—that decouples raw physiological acquisition from downstream AI inference, while introducing real-time autonomic safety checks (**Clinical Drift Index**) and state-aware consent management (**ETHOS**).
+Nobody needs to understand TLS cryptography to recognize the padlock in a browser. In the same way, **Cortex Protocol** (`CORE-STANDARD-001`) is the **single, local, revocable gate** between human biological data (heart rate variability, attention, fatigue, emotion, EEG) and external apps or AI systems.
+
+It keeps the complexity under the hood and reduces access to one human decision: *which app wants to know something about my state, for what purpose, and for how long.*
+
+* **Closed by default:** Zero biological telemetry or state inference leaves your device unless you explicitly open a temporary gate.
+* **Minimum answers, not raw biometrics:** Apps receive the minimum necessary response—never your raw signal stream.
+* **Human-facing simplicity:** Three everyday states (*Closed*, *Just-in-time*, *Protective pause*) replace cryptographic jargon.
+* **Built for neurorights adoption:** Grounded in clinical psychology and neuropsychology, designed to be cited by universities, ethics committees, regulators, and privacy-first AI apps—even without specialized hardware (**Profile 0**).
+
+### The Ecosystem
+* **Cortex Protocol (`main`):** Active M0/M1 technical specification and **Profile 0** baseline for neurorights compliance.
+* **[OpenCare-Consent](https://github.com/Cortex-psylead/OpenCare-Consent) (`OCC-SPEC-001`):** Practical, modular, revocable informed consent templates and schemas.
+* **[Cognitive-Sovereignty-Charter](https://github.com/Cortex-psylead/Cognitive-Sovereignty-Charter) (`CPL-DOC-001`):** Foundational ethical and legal principles on cognitive neutrality and sovereignty.
+
+### Scope Split: Active Core vs. Long-Term Vision
+* **Active Core (Adoptable Today):** Local gate (SAL Phase A/B), Clinical Bridge, simplified ETHOS, and Profile 0 compliance.
+* **Long-Term / Exploratory Vision:** Full Pentagon modules (`LIMES`, `KEROS`, `AGORA`, `MNEME`, and `Judicial Kill Switch`) live in [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md). They are **not required** to adopt or implement Cortex Protocol today.
 
 > **Project Scope & Current Status:** This repository contains a functional reference implementation (`Milestone 0`) validated with synthetic signals and unit tests. Real-hardware biometric validation (`Milestone 1`) is currently specified as an open research protocol and has not yet been empirically executed.
 
