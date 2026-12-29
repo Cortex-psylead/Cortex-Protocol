@@ -3,7 +3,7 @@
 
 This document defines how the Cortex Protocol is governed as an open standard. It establishes roles, validation processes, anti-capture mechanisms, and — critically — the limits of what governance can guarantee.
 
-For foundational constitutional principles, see [GOVERNANCE-BASE.md](GOVERNANCE-BASE.md). For technical enforcement at runtime, see [ARCHITECTURE.md](ARCHITECTURE.md).
+For foundational constitutional principles, see [GOVERNANCE-BASE.md](docs/exploratory/GOVERNANCE-BASE.md). For technical enforcement at runtime, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 

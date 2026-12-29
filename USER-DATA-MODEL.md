@@ -8,7 +8,7 @@ This document defines how the **Cortex Protocol** structures and protects user d
 
 User data in the Cortex Protocol follows three absolute principles:
 1. **Ephemeral by Default:** Raw biometric signals (HRV, EEG, Voice) exist only in volatile memory (RAM) and are destroyed immediately after being processed into mathematical tensors.
-2. **Sovereign Encryption:** Any data that persists (user preferences, local learning weights) is encrypted using hardware-backed keys (Secure Enclave) that the Protocol cannot access without a direct user command.
+2. **Sovereign Encryption:** Any data that persists (user preferences, local learning weights) is encrypted using hardware-backed keys (e.g., Secure Enclave — post-M1 `KEROS` hardening target) that the Protocol cannot access without a direct user command.
 3. **Information over Data:** We store the *meaning* (e.g., "State: Flow") rather than the *measurement* (e.g., "Heart Rate: 85bpm").
 ---
 ## 🚦 Human-Facing Contract: Three Everyday States
@@ -48,11 +48,11 @@ The protocol organizes information into three distinct, isolated layers:
 ---
 ## 🛠️ Implementation for Contributors
 ### 🔢 Tensor Conversion (Roadmap: The OpenMined Path — Post-M1)
-All modules must emit data in **Encapsulated Tensor** format. A module cannot send a raw integer representing "Heart Rate". It must send a normalized, differentially private vector that the Acolyte's neural engine can interpret.
+All modules must emit data in **Encapsulated Tensor** format. A module cannot send a raw integer representing "Heart Rate". It must send a normalized, obfuscated vector (`HMAC-SHA256` with ephemeral session salt in M0; formal Differential Privacy is a post-M1 roadmap target) that the Acolyte's neural engine can interpret.
 ### 🔑 Key Management
 The protocol utilizes the device's **Root of Trust**:
-- **Android:** Keystore + OP-TEE.
-- **Linux/Desktop:** TPM 2.0 / LUKS.
+- **Android:** Keystore + OP-TEE *(post-M1 `KEROS` hardening target)*.
+- **Linux/Desktop:** TPM 2.0 / LUKS *(post-M1 `KEROS` hardening target)*.
 - **Keys:** Generated locally, never backed up to the cloud, and destroyed if the user invokes the "Protocol Wipe" command.
 ---
 ## 📊 Research Interoperability
