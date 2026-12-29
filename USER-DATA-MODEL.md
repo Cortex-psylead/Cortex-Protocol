@@ -2,6 +2,7 @@
 
 ### The Standard for Ephemeral and Private Physiological Information
 This document defines how the **Cortex Protocol** structures and protects user data. Following the **Mathematical Privacy Layer**, this model ensures that raw physiological signals are never stored; only anonymized, sovereign tensors exist within the system.
+
 ---
 
 ## 🧭 Design Philosophy: Data as a Biological Extension
@@ -10,6 +11,7 @@ User data in the Cortex Protocol follows three absolute principles:
 1. **Ephemeral by Default:** Raw biometric signals (HRV, EEG, Voice) exist only in volatile memory (RAM) and are destroyed immediately after being processed into mathematical tensors.
 2. **Sovereign Encryption:** Any data that persists (user preferences, local learning weights) is encrypted using hardware-backed keys (e.g., Secure Enclave — post-M1 `KEROS` hardening target) that the Protocol cannot access without a direct user command.
 3. **Information over Data:** We store the *meaning* (e.g., "State: Flow") rather than the *measurement* (e.g., "Heart Rate: 85bpm").
+
 ---
 ## 🚦 Human-Facing Contract: Three Everyday States
 
@@ -35,6 +37,7 @@ The protocol organizes information into three distinct, isolated layers:
 - **Content:** Derived clinical metrics (e.g., "Weekly Focus Trend", "Ventral Vagal Baseline").
 - **Storage:** Stored locally in an encrypted vault.
 - **Interoperability:** Uses a simplified version of the **BIDS-Physio** standard, allowing the user to export their history for professional clinical review without compromising their identity.
+
 ---
 ## 🔐 The "No-Trace" Guarantee
 
@@ -54,10 +57,12 @@ The protocol utilizes the device's **Root of Trust**:
 - **Android:** Keystore + OP-TEE *(post-M1 `KEROS` hardening target)*.
 - **Linux/Desktop:** TPM 2.0 / LUKS *(post-M1 `KEROS` hardening target)*.
 - **Keys:** Generated locally, never backed up to the cloud, and destroyed if the user invokes the "Protocol Wipe" command.
+
 ---
 ## 📊 Research Interoperability
 To support the **Clinical Bridge**, the protocol allows for "Sovereign Research Contributions":
 - Users can choose to share **Mathematical Gradients** (not data) with **Governance Nodes** (Universities).
 - This uses **Federated Learning**, allowing the protocol to become smarter for everyone while the user's individual data remains on their own silicon.
+
 ---
 > *"In the Cortex Protocol, your data is not an asset to be harvested. It is a biological signature that belongs only to you. We don't store your life; we help you navigate it."*

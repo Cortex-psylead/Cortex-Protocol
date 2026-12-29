@@ -22,7 +22,7 @@ It keeps the complexity under the hood and reduces access to one human decision:
 
 ### The Ecosystem
 
-- **Normative & Standards Alignment:** [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md) — Crosswalk mapping UNESCO (2021 & 2025), neural-data laws, and complementary IEEE standards.
+* **Normative & Standards Alignment:** [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md) — Crosswalk mapping UNESCO (2021 & 2025), neural-data laws, and complementary IEEE standards.
 * **Cortex Protocol (`main`):** Active M0/M1 technical specification and **Profile 0** baseline for neurorights compliance.
 * **[OpenCare-Consent](https://github.com/Cortex-psylead/OpenCare-Consent) (`OCC-SPEC-001`):** Practical, modular, revocable informed consent templates and schemas.
 * **[Cognitive-Sovereignty-Charter](https://github.com/Cortex-psylead/Cognitive-Sovereignty-Charter) (`CPL-DOC-001`):** Foundational ethical and legal principles on cognitive neutrality and sovereignty.
