@@ -285,7 +285,9 @@ All SHALL requirements for CORTEX (SAL, Clinical Bridge, CDI including VAM). Sui
 ### Level 2 — CORTEX + LIMES + ETHOS Compliant
 Level 1, plus: LIMES liveness proof with temporal validity disclosure, ETHOS dynamic consent engine. Suitable for regulated clinical platforms and any application requiring legally defensible consent.
 
-### Level 3 — Full Pentagon Compliant
+### Level 3 — Full Pentagon Compliant *(Post-M1 / Exploratory)*
+
+> **Scope Note:** `KEROS` and `LOGOS` are exploratory/post-M1 modules (see [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md)). They are **not required** for **Profile 0** or **Level 1** compliance.
 Level 2, plus: KEROS hardware attestation, LOGOS cognitive integrity monitoring, and User-Verifiable Audit Protocol (UVAP). Suitable for education, digital democracy, and high-assurance cognitive environments.
 
 ### Optional Extensions (Outside Core Standard)
@@ -304,6 +306,8 @@ The reference implementation is maintained at:
 - `src/limes/limes_proof.py` — LIMES standalone module
 - `src/ethos/ethos_consent.py` — ETHOS standalone module
 - `src/keros/keros_seal.py` — KEROS standalone module (Level 3, hardware required)
+- `examples/profile0_gate_demo.py` — Profile 0 minimal executable gate demo (zero dependencies)
+- `tests/test_profile0_gate.py` — Profile 0 automated invariant test suite
 
 All implementations use synthetic signals for demonstration. Real-hardware validation is the objective of Milestone 1.
 
@@ -319,5 +323,5 @@ Changes to SHALL requirements in Sections 2.1–2.8 require White Branch approva
 
 ---
 
-*Cortex Protocol Standard Specification v0.2-draft. Released for public comment under GPL v3.*
+*Cortex Protocol Standard Specification v0.3.0-rfc. Released for public comment under GPL v3.*
 *White Branch — 2025/2026.*

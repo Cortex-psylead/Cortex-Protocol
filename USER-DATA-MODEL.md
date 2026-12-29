@@ -17,7 +17,7 @@ Before exposing technical layers (`Transient`, `Tensor`, `Insight`) or BIDS-Phys
 
 1. **Closed (Default):** Zero biological telemetry or cognitive/emotional state inference leaves the local device.
 2. **Just-in-Time (Scoped & Revocable):** Temporary, single-purpose access tied to an active session or task via [`OpenCare-Consent`](https://github.com/Cortex-psylead/OpenCare-Consent), revocable in one action.
-3. **Protective Pause:** When overload or elevated autonomic strain is detected, the gate introduces gentle friction before sensitive actions (new permissions, long terms, impulsive confirmations) without locking or punishing the user.
+3. **Protective Pause:** When overload or elevated autonomic strain is detected, the gate introduces gentle friction before sensitive actions (new permissions, long terms, impulsive confirmations) without locking or punishing the user. *(Distinct from hard `ETHOS` `NONE` / `BLOCKED` suspension in **Level 1**, which immediately revokes active consent on critical safety violations.)*
 
 ## 📐 Data Layers
 The protocol organizes information into three distinct, isolated layers:

@@ -111,7 +111,7 @@ This subcommittee is the node's engineering arm. Its function is to audit the si
 - Tests for raw biometric data leakage beyond the SAL boundary.
 - Verifies CDI threshold enforcement: hard and soft violation counters must be independent and not overridable by Acolyte logic.
 
-**KEROS and LIMES integrity verification:**
+**KEROS and LIMES integrity verification *(post-M1 / exploratory — not required for Profile 0 or Level 1)*:**
 - Audits GPG signatures on Clinical Capability Modules issued by the node and by other nodes within its oversight scope.
 - Verifies TPM attestation chains in KEROS-compliant deployments.
 - Monitors for advances in generative AI that may reduce the distinguishability of biological entropy from synthetic entropy, escalating to the White Branch when the annual LIMES entropy assessment warrants revision.
@@ -167,7 +167,7 @@ Phase 1 is mandatory and cannot be bypassed.
 
 ## Annual Review Cycle
 
-1. **Month 1:** Call for evidence — including LIMES entropy assumptions and LOGOS thresholds
+1. **Month 1:** Call for evidence — including post-M1 exploratory `LIMES` entropy assumptions and `LOGOS` thresholds
 2. **Months 2–3:** Governance Node submissions with bibliographic support
 3. **Month 4:** White Branch review and vote
 4. **Month 5:** 30-day public comment

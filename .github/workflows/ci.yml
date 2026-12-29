@@ -214,7 +214,7 @@ jobs:
           pip-audit \
             --requirement requirements.txt \
             --strict \
-            --output text
+            --format columns
           # --output text is deliberate (not a leftover "columns" debug flag) -
           # most readable in CI logs. Audited per Issue #15.
           # --strict: exits non-zero if ANY vulnerability found
