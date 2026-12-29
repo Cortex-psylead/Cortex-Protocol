@@ -87,7 +87,7 @@ These values are **clinically interpretable** and are the inputs to the Clinical
 
 **Phase B — Privacy Obfuscation (irreversible)**
 
-After clinical validation passes on Phase A features, HMAC-SHA256 is applied:
+After clinical validation passes on Phase A features, **HMAC-SHA256** is applied *(M0 mechanism: provides session-scoped cryptographic obfuscation and integrity binding; it is **not** formal Differential Privacy, which remains a post-M1 roadmap goal)*:
 
 ```
 hmac_digest = HMAC(key=session_salt, msg=features.bytes + sensor_hash, alg=SHA256)
@@ -134,7 +134,7 @@ The coherency index is computed as the **Coefficient of Variation (CV)** of the 
 CV = std(envelope) / mean(envelope)
 ```
 
-This metric is grounded in the HRV literature as a normalized index of variability independent of absolute signal amplitude. Higher CV indicates greater signal irregularity, corresponding to higher autonomic arousal. In resting ventral vagal states, CV is typically < 0.3; sympathetic engagement produces CV in the 0.3–0.7 range; acute stress or artifactual spike contamination produces CV > 0.7.
+This metric is grounded in the HRV literature as a normalized index of variability independent of absolute signal amplitude. Higher CV indicates greater signal irregularity, corresponding to higher autonomic arousal. In the current **M0 prototype**, all numeric cutoffs below (CV `< 0.3`, `0.3–0.7`, `≥ 0.7`, cumulative sum `> 2.5` in 60 s, `HARD_BLOCK = 3`, `SOFT_BLOCK = 5`, `std ≤ 0.5`, `p75 ≤ 0.7`, `max ≤ 0.9`) are **provisional synthetic calibration values for unit testing**, not clinically validated diagnostic ranges; they are subject to empirical recalibration after Milestone 1 (M1).
 
 **Polyvagal State Mapping:**
 
