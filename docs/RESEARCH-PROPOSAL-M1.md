@@ -14,6 +14,8 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 
 ---
 
+**Neurorights Relevance:** Empirically validating which physiological signals genuinely reflect autonomic state—and which fail or produce false positives—protects fundamental neurorights in practice. It establishes an evidentiary boundary that prevents commercial platforms from justifying invasive biometric surveillance or behavioral manipulation using unvalidated proxies.
+
 ## 2. Research Question and Objectives
 
 * **Primary Research Question:** What is the degree of correlation and agreement between the locally computed envelope coherency index (`CV`) and reference electrocardiographic `RMSSD` ($\ge 250	ext{ Hz}$) in healthy adults during resting baseline and controlled cognitive workload?

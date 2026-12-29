@@ -67,6 +67,12 @@ But governance is not a complete solution. This document is explicit about what 
 
 ---
 
+### Third-Party Adoption Without Capture
+
+Universities, independent apps, ethics committees, and regulators can adopt **Profile 0** without ceding control or entering commercial agreements. Adopting the open specification provides verifiable neurorights compliance, transparent local auditability, and user trust differentiation while remaining strictly non-capturable under the protocol's anti-capture rules.
+
+> **White Branch Transition Goal:** Prior to declaring `v1.0.0` (or upon formal initiation of M1 multi-site validation), the White Branch aims to incorporate at least **two independent peer reviewers** (clinical/ethics and technical audit roles) to transition away from single-maintainer stewardship.
+
 ## Governance Nodes: The Institutional Layer
 
 Governance Nodes are the external institutional partners that distribute the protocol's authority across independent institutions. They are not advisory committees. Each node is a **structured technical institution** with two mandatory internal subcommittees. A node that does not maintain both subcommittees cannot issue valid Clinical Capability Modules.
