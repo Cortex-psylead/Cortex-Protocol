@@ -2,7 +2,7 @@
 
 **Reference Architecture and RFC Specification for Local Neurophysiological Data Governance in Human–AI Interaction**
 
-[![Status: RFC Draft](https://img.shields.io/badge/Status-RFC_v0.2_Draft-blue.svg)](STANDARD.md)
+[![Status: RFC Draft](https://img.shields.io/badge/Status-RFC_v0.3.0_Draft-blue.svg)](STANDARD.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
 [![Tests: 23 Passing](https://img.shields.io/badge/Tests-23_Passing-brightgreen.svg)](tests/test_cognitive_shield.py)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25031284.svg)](https://doi.org/10.5281/zenodo.25031284)
@@ -71,6 +71,7 @@ Running the demo generates `cortex_demo.png`, illustrating baseline initializati
 ### Running the Test Suite
 ```bash
 python tests/test_cognitive_shield.py
+pytest tests/test_profile0_gate.py -v
 ```
 Expected result: `23 tests, 23 passed` (covering sensor handshake validation, two-phase transformation, CDI state transitions, dynamic consent revocation, and session destruction).
 
@@ -95,6 +96,8 @@ The primary unvalidated hypothesis in this specification is whether a locally co
 
 | Path | Description |
 | :--- | :--- |
+| `examples/profile0_gate_demo.py` | Minimal zero-dependency **Profile 0** executable gate demo |
+| `tests/test_profile0_gate.py` | Automated `pytest` suite verifying Profile 0 invariants |
 | `STANDARD.md` | Normative RFC specification (`SHALL` / `SHOULD` / `MAY` requirements) |
 | `CLINICAL-BRIDGE.md` | Psychophysiological rationale, safety margins, and Milestone 1 validation design |
 | `ARCHITECTURE.md` | Local data boundaries, session isolation, and state machine topology |
