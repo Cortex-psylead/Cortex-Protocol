@@ -100,6 +100,8 @@ The primary unvalidated hypothesis in this specification is whether a locally co
 
 | Path | Description |
 | :--- | :--- |
+| `docs/ALIGNMENT.md` | Normative & standards alignment crosswalk (UNESCO, neural-data laws, IEEE) |
+| `docs/INSTITUTIONAL-KIT.md` | Self-service MoU template, IRB/CEI checklist & adoption registry |
 | `examples/profile0_gate_demo.py` | Minimal zero-dependency **Profile 0** executable gate demo |
 | `tests/test_profile0_gate.py` | Automated `pytest` suite verifying Profile 0 invariants |
 | `STANDARD.md` | Normative RFC specification (`SHALL` / `SHOULD` / `MAY` requirements) |
