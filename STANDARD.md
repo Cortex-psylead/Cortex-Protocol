@@ -262,6 +262,19 @@ Systems operating exclusively on non-biometric data are outside scope.
 
 Conformance levels are defined per module. A system declares compliance at the module level.
 
+### Profile 0 — Basic Neurorights Gate (No Clinical Sensors Required)
+
+**Profile 0** is the entry-level compliance tier designed for rapid, real-world adoption. Any application, local AI tool, university project, or digital service can claim **Cortex Profile 0** compliance without requiring clinical EEG hardware (≥ 250 Hz), Trusted Execution Environments (TEEs), or federated governance nodes.
+
+To comply with **Profile 0**, an implementation MUST guarantee four verifiable invariants:
+
+1. **Closed by Default (Zero-Config Privacy):** No biological signal, proxy telemetry, or cognitive/emotional state inference is collected, processed, or transmitted unless the user explicitly enables an active session.
+2. **Modular, Revocable Consent (`OpenCare-Consent`):** Every permission is granular, plain-language, time-bounded, and revocable with a single action, following the practical templates and schemas in [`OpenCare-Consent`](https://github.com/Cortex-psylead/OpenCare-Consent) (`OCC-SPEC-001`).
+3. **Zero Raw Biometric Egress:** External services, APIs, or cloud models never receive raw biometric waveforms or persistent biological profiles. Only minimum necessary outputs or explicit user actions leave the local boundary.
+4. **Inspectable Local Log:** The user can view and audit, in plain language, every active or past biological/context permission granted on the device.
+
+> **Progression:** **Level 1** applies to environments integrating validated physiological sensors (M1+). Exploratory multi-node and hardware-enclave tiers are documented in [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md).
+
 ### Level 1 — CORTEX Compliant
 All SHALL requirements for CORTEX (SAL, Clinical Bridge, CDI including VAM). Suitable for health monitoring and therapeutic AI.
 

@@ -1,4 +1,9 @@
 # 🏗️ System Architecture: Cortex Protocol Framework
+
+> **Scope Split (M0/M1 vs. Long-Term Vision):**
+> * **Active Core (Adoptable Today):** Sovereignty Abstraction Layer (SAL Phase A/B), Clinical Bridge, simplified ETHOS, and [`OpenCare-Consent`](https://github.com/Cortex-psylead/OpenCare-Consent) integration.
+> * **Exploratory / Post-M1:** `LIMES`, `KEROS` (TPM 2.0/OP-TEE), `AGORA` (≥ 5 nodes), `MNEME`, and `Judicial Kill Switch` are documented separately in [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md) and are **not required** to implement the core protocol.
+
 **Canonical Technical Reference — replaces INTENT-PROTOCOL.md**
 
 This document is the single source of truth for the technical structure of the Cortex Protocol. It covers system layers, hardware topology, the intent-based interaction model, and the sovereignty loop. For the clinical evidence behind each design decision, see [CLINICAL-BRIDGE.md](CLINICAL-BRIDGE.md) and [WHITE_PAPER.md](WHITE_PAPER.md).
