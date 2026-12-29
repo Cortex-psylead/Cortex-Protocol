@@ -137,7 +137,17 @@ This subcommittee is the node's engineering arm. Its function is to audit the si
 - Issue CCMs without both subcommittees active and the funding transparency report current.
 - Accept funding from any entity with commercial interest in protocol threshold outcomes.
 
-### How to Become a Governance Node
+#### Pilot / M1 Collaborator Node (Fast-Track Entry)
+
+To prevent the full Governance Node threshold (Subcommittees A + B + GPG infrastructure) from blocking early academic adoption, an accredited university department, research lab, or ethics-backed clinical group may join as a **Pilot / M1 Collaborator Node** under reduced operational requirements:
+
+* **Minimum composition:** At least **1 licensed clinical/academic lead** (or IRB-affiliated principal investigator) committed to independent oversight. Subcommittee B (cryptographic/technical audit) is **not required** for initial entry.
+* **Authorized scope:** Running **Profile 0** pilots, executing **`docs/RESEARCH-PROPOSAL-M1.md`** (or local replication studies), and providing independent peer critique of clinical/ethical thresholds.
+* **Unchanged safeguards:** All **Anti-Capture Provisions** remain mandatory—no commercial funding from neurotech/AI vendors, no cloud egress of raw biometrics, and transparent annual disclosure of funding sources.
+* **Path to Full Node:** Pilot status is valid for **12 months** (renewable once). Transition to full Governance Node status requires adding Subcommittee B and registering an institutional GPG signing key.
+* **How to initiate:** Open a GitHub Issue labeled `[Pilot-Node-Application]` with: (1) institution/department, (2) lead reviewer affiliation, (3) planned scope (`Profile 0` pilot and/or `M1`), and (4) funding independence statement.
+
+## How to Become a Governance Node
 
 Open an Issue tagged `[Governance-Node-Application]`. The application must include: institutional affiliation, proposed composition of both subcommittees, funding sources and transparency mechanism, field of expertise, and commitment to the Annual Review Cycle and annual funding transparency reporting. Acceptance requires White Branch approval.
 
