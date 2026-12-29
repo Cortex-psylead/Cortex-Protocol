@@ -22,6 +22,8 @@ It keeps the complexity under the hood and reduces access to one human decision:
 
 ### The Ecosystem
 
+* **Institutional Adoption Kit:** [`docs/INSTITUTIONAL-KIT.md`](docs/INSTITUTIONAL-KIT.md) — Self-service MoU template, IRB/CEI checklist, and Profile 0 adoption registry.
+
 * **Normative & Standards Alignment:** [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md) — Crosswalk mapping UNESCO (2021 & 2025), neural-data laws, and complementary IEEE standards.
 * **Cortex Protocol (`main`):** Active M0/M1 technical specification and **Profile 0** baseline for neurorights compliance.
 * **[OpenCare-Consent](https://github.com/Cortex-psylead/OpenCare-Consent) (`OCC-SPEC-001`):** Practical, modular, revocable informed consent templates and schemas.
