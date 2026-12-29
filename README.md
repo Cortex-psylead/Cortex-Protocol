@@ -61,7 +61,7 @@ Models informed consent as a dynamic property conditioned by current physiologic
 
 ### Standard Python Environment
 ```bash
-git clone [https://github.com/Cortex-psylead/Cortex-Protocol.git](https://github.com/Cortex-psylead/Cortex-Protocol.git)
+git clone https://github.com/Cortex-psylead/Cortex-Protocol.git
 cd Cortex-Protocol
 pip install -r requirements.txt
 python src/sal/cognitive_shield.py

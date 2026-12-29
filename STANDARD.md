@@ -1,5 +1,5 @@
 # Cortex Protocol: Open Standard Specification
-**Document ID: CORE-STANDARD-001 | Version: 0.2-draft (RFC)**
+**Document ID: CORE-STANDARD-001 | Version: 0.3.0-rfc**
 **White Branch — 2025/2026**
 
 > **Status: Request for Comments (RFC)**
@@ -171,6 +171,8 @@ Systems operating exclusively on non-biometric data are outside scope.
 
 ### 2.6 LIMES — Proof of Human Liveness
 
+> **Scope Note:** `LIMES` is an exploratory/post-M1 module (see [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md)). It is **not required** for **Profile 0** or **Level 1** compliance.
+
 #### 2.6.1 Liveness Proof Generation
 
 **SHALL:** A LIMES-compliant implementation SHALL generate a liveness proof from the biological entropy of CORTEX biometric features — not from raw biometric data directly.
@@ -229,6 +231,8 @@ Systems operating exclusively on non-biometric data are outside scope.
 ## Part III — Governance Requirements
 
 ### 3.1 White Branch (Clinical Authority)
+
+> **Scope Note:** Formal institutional White Branch governance requirements in this section apply to **Level 1+** deployments. Independent apps and labs adopting **Profile 0** are exempt from establishing a dedicated clinical governance body.
 
 **SHALL:** Any organization claiming Cortex compliance SHALL designate a clinical governance body composed of licensed mental health or neuroscience professionals with authority to define and modify Clinical Bridge thresholds.
 
