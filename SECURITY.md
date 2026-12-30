@@ -14,7 +14,7 @@ Security in the Cortex Protocol is not a feature — it is the foundational laye
 All core functions operate without internet connectivity.
 
 - **Local-only inference:** Intent parsing, clinical analysis, and biometric processing occur on local silicon (NPU/GPU).
-- **Network kill-switch:** Any module attempting unauthorized network calls is immediately quarantined.
+- **Network kill-switch (Level 3 / post-M1 target):** Unauthorized network calls are intended to be quarantined at runtime; the M0 Python PoC does **not** enforce OS-level network isolation.
 - **No telemetry:** The protocol does not collect usage data, error reports, or analytics by default.
 
 ### 2. Cryptographic Governance
@@ -28,8 +28,8 @@ All core functions operate without internet connectivity.
 Biometric data is treated as an extension of the human body, not as data points.
 
 - **Ephemeral processing:** Raw sensor data is processed in volatile memory via context manager pattern and destroyed immediately after clinical feature extraction. See `RawBiometricFrame.__exit__()`.
-- **Encryption at rest:** Any persistent configuration or long-term clinical trends must be encrypted with user-only keys stored in the device's Secure Enclave.
-- **Memory zeroing:** `data.fill(0)` is called deterministically on context manager exit — not deferred to garbage collection.
+- **Encryption at rest (Level 3 / post-M1 target):** Production deployments must encrypt persistent configuration or clinical trends with user-only keys in hardware-backed secure storage (Secure Enclave / TPM 2.0). Hardware key storage is **not** implemented in the M0 Python PoC.
+- **Memory zeroing (raw buffer only):** `data.fill(0)` zeroes the original `RawBiometricFrame.data` NumPy array deterministically on exit; derived arrays (e.g., `normalized`, `envelope`) and immutable CPython `bytes`/`str` copies (e.g., `features.tobytes()`) are **not** wiped until garbage collection.
 
 ### 4. Operator Security Boundary
 
@@ -59,7 +59,7 @@ These risks are addressed by institutional governance (GOVERNANCE.md §5) and th
 | Replay attack on LIMES proof | Nonce store + proof TTL (30s default) | ✅ Implemented |
 | Synthetic signal spoofing of LIMES | Biological entropy assumption (see §Known Limits) | ⚠️ Temporally bounded |
 | Sensor spoofing with uncertified hardware | Certification handshake; hardware whitelist | ✅ Implemented |
-| Memory forensics on raw biometric data | Deterministic zeroing via context manager | ✅ Implemented (not hardware-grade) |
+| Memory forensics on raw biometric data | Deterministic zeroing of raw frame buffer only | ⚠️ Partial (raw buffer only; derived Python copies persist until GC) |
 | SAL code tampering | KEROS PCR quote (Level 3 only) | ⚠️ Level 3 only |
 | Malicious operator (human) | Institutional governance + UVAP (planned) | ⚠️ Partially mitigated |
 | Ethical drift in Governance Nodes | Annual Review Cycle; mandatory citation | ⚠️ Institutionally mitigated |
@@ -71,7 +71,7 @@ These risks are addressed by institutional governance (GOVERNANCE.md §5) and th
 
 ### Memory Zeroing is Not Cryptographic Erasure
 
-`data.fill(0)` zeroes the NumPy array in Python-managed memory. On systems with memory-mapped files, swap partitions, or copy-on-write kernels, zeroed memory may persist on disk. Production deployments in high-threat environments should integrate OS-level secure memory (`mlock`, `SecureZeroMemory` on Windows) or hardware-backed Trusted Execution Environments (OP-TEE, Intel TDX).
+`data.fill(0)` zeroes only the original `RawBiometricFrame.data` NumPy buffer in Python-managed memory. Intermediate derived arrays created in `extract_features()` (`normalized`, `envelope`) and immutable CPython `bytes` objects (e.g., `features.tobytes()`) remain in process memory until garbage collection. On systems with memory-mapped files, swap partitions, or copy-on-write kernels, data may also persist on disk. Production deployments in high-threat environments should integrate OS-level secure memory (`mlock`, `SecureZeroMemory` on Windows) or hardware-backed Trusted Execution Environments (OP-TEE, Intel TDX).
 
 ### LIMES Entropy Assumption Has a Temporal Limit
 
@@ -116,8 +116,8 @@ All three reviews are required for patches affecting Sections 2.1–2.7 of STAND
 
 | Principle | Implementation | Coverage |
 | :--- | :--- | :--- |
-| Zero-Trust | Process isolation + GPG-signed interfaces | ✅ |
-| User-Only Keys | Keys never leave local hardware secure storage | ✅ |
+| Zero-Trust | Process isolation + GPG-signed interfaces | ⚠️ Level 3 / post-M1 (not in M0 Python PoC) |
+| User-Only Keys | Keys never leave local hardware secure storage | ⚠️ Level 3 / post-M1 (not in M0 Python PoC) |
 | Transparency | All security logic is open-source and auditable | ✅ |
 | Biological Safety | Security triggers activate if physiological stress thresholds are breached | ✅ |
 | Honest Limits | Known gaps documented and dated | ✅ |

@@ -291,11 +291,36 @@ class AnonymousTensorFactory:
 
     @staticmethod
     def obfuscate(features: np.ndarray, salt: bytes, sensor_hash: str) -> np.ndarray:
-        """Phase B: irreversible HMAC-SHA256 obfuscation."""
-        data_bytes = features.tobytes() + sensor_hash.encode()
-        digest     = hmac.new(salt, data_bytes, hashlib.sha256).digest()
-        noise      = np.frombuffer(digest[:features.nbytes], dtype=np.float32).astype(np.float64)
-        return noise[:len(features)] * features
+        """Phase B: irreversible HMAC-SHA256 PRF mapping (finite, zero-safe)."""
+        if not isinstance(salt, (bytes, bytearray)) or len(salt) == 0:
+            raise ValueError("salt must be non-empty bytes")
+        if not isinstance(sensor_hash, str):
+            raise ValueError("sensor_hash must be a string")
+
+        features_f64 = np.asarray(features, dtype=np.float64)
+        if features_f64.ndim != 1 or not np.all(np.isfinite(features_f64)):
+            raise ValueError("features must be a finite 1D numeric array")
+
+        canonical = np.where(features_f64 == 0.0, 0.0, features_f64).astype("<f8", copy=False)
+        sensor_bytes = sensor_hash.encode("utf-8")
+        base_msg = (
+            b"CORTEX-PHASE-B-V2\x00"
+            + len(canonical).to_bytes(4, "big")
+            + canonical.tobytes()
+            + len(sensor_bytes).to_bytes(4, "big")
+            + sensor_bytes
+        )
+
+        out = np.empty(canonical.shape[0], dtype=np.float64)
+        for idx in range(canonical.shape[0]):
+            digest = hmac.new(
+                salt, base_msg + idx.to_bytes(4, "big"), hashlib.sha256
+            ).digest()
+            # Map top 53 bits of uint64 uniformly into [0.0, 1.0):
+            # no NaN/Inf/subnormals, arbitrary vector length, no 0.0 * noise leak.
+            u53 = int.from_bytes(digest[:8], "big") >> 11
+            out[idx] = u53 / float(1 << 53)
+        return out
 
 
 class ClinicalBridge:
