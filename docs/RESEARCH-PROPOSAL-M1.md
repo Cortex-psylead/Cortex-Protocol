@@ -18,7 +18,7 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 
 ## 2. Research Question and Objectives
 
-* **Primary Research Question:** What is the degree of correlation and agreement between the locally computed envelope coherency index (`CV`) and reference electrocardiographic `RMSSD` ($\ge 250	ext{ Hz}$) in healthy adults during resting baseline and controlled cognitive workload?
+* **Primary Research Question:** What is the degree of correlation and agreement between the locally computed envelope coherency index (`CV`) and reference electrocardiographic `RMSSD` ($\ge 250\text{ Hz}$) in healthy adults during resting baseline and controlled cognitive workload?
 * **Primary Objective:** Determine the concurrent validity and measurement agreement of `CV` relative to gold-standard `RMSSD` as an operational indicator of autonomic regulation.
 * **Specific Objectives:**
   1. Compute time-aligned `CV` (Cortex SAL pipeline) and R–R interval `RMSSD` across standardized resting and cognitive-load windows.
@@ -36,12 +36,12 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 * **Exclusion Criteria:** Diagnosed arrhythmias, pacemaker dependency, or acute cardiovascular medication affecting beat-to-beat variability.
 
 ### 3.2 Instruments and Variables
-* **Reference Standard (`RMSSD`):** Beat-to-beat R–R intervals acquired via research-grade ECG or validated chest-strap sensor ($\ge 250	ext{ Hz}$ sampling rate), processed per ESC/NASPE Task Force guidelines.
+* **Reference Standard (`RMSSD`):** Beat-to-beat R–R intervals acquired via research-grade ECG or validated chest-strap sensor ($\ge 250\text{ Hz}$ sampling rate), processed per ESC/NASPE Task Force guidelines.
 * **Index Metric (`CV`):** Envelope coefficient of variation (`std / mean`) computed locally via the Cortex SAL pipeline from parallel PPG/EEG acquisition.
-* **Control Covariates:** Age, biological sex, time of day, recent caffeine/stimulant intake, subjective cognitive workload (NASA-TLX), and signal-to-noise ratio ($	ext{SNR} \ge 30	ext{ dB}$).
+* **Control Covariates:** Age, biological sex, time of day, recent caffeine/stimulant intake, subjective cognitive workload (NASA-TLX), and signal-to-noise ratio ($\text{SNR} \ge 30	ext{ dB}$).
 
 ### 3.3 Experimental Procedure
-1. **Calibration & Signal Quality Check (5 min):** Verify sensor contact, $	ext{SNR} \ge 30	ext{ dB}$, and clock synchronization.
+1. **Calibration & Signal Quality Check (5 min):** Verify sensor contact, $\text{SNR} \ge 30	ext{ dB}$, and clock synchronization.
 2. **Resting Baseline (5 min):** Seated, eyes open, spontaneous breathing.
 3. **Cognitive Load / Human–AI Interaction Task (10 min):** Standardized attention/working-memory or AI-assisted decision task inducing mild-to-moderate cognitive load.
 4. **Recovery Period (5 min):** Post-task autonomic recovery recording.
@@ -50,11 +50,10 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 
 ## 4. Statistical Analysis and Pre-Registered Decision Rule
 
-* **Correlation Analysis:** Pearson's $r$ (or Spearman's $
-ho$ under non-normality) across session and windowed `CV`–`RMSSD` pairs.
+* **Correlation Analysis:** Pearson's $r$ (or Spearman's $\rho$ under non-normality) across session and windowed `CV`–`RMSSD` pairs.
 * **Agreement Analysis:** Bland–Altman plots assessing mean bias and 95% limits of agreement after z-score/scale normalization.
 * **State Classification Concordance:** Primary evaluation on the `FULL` $\leftrightarrow$ `LIMITED` transition (sensitivity, specificity, and weighted Cohen's $\kappa$). Evaluation of the `NONE` tier is **exploratory** due to expected class imbalance in a healthy adult sample.
-* **Pre-Registered Decision Criterion:** If correlation falls below $r = 0.60$ or Bland–Altman limits show clinically unacceptable dispersion, the `CV` proxy is formally deprecated in `CLINICAL-BRIDGE.md`, and compliant implementations are required to compute `RMSSD` directly from certified $\ge 250	ext{ Hz}$ cardiac sensors.
+* **Pre-Registered Decision Criterion:** If correlation falls below $r = 0.60$ or Bland–Altman limits show clinically unacceptable dispersion, the `CV` proxy is formally deprecated in `CLINICAL-BRIDGE.md`, and compliant implementations are required to compute `RMSSD` directly from certified $\ge 250\text{ Hz}$ cardiac sensors.
 
 ---
 
@@ -62,3 +61,40 @@ ho$ under non-normality) across session and windowed `CV`–`RMSSD` pairs.
 
 * Full written informed consent and prior review by an institutional ethics committee or academic Governance Node.
 * Strict adherence to Cortex Protocol data minimization: raw physiological recordings remain encrypted locally during processing and are de-identified prior to statistical aggregation.
+
+---
+
+## Operationalized M1 Protocol Parameters (Pre-Recruitment Freeze)
+
+> **Scope Note:** This section freezes the operational parameters required prior to participant recruitment and IRB/CEI submission, resolving synchronization, artifact-handling, modality, power, and repeated-measures analysis requirements.
+
+### 1. Primary Signal Modality & Filtering (`CV` Index vs. `RMSSD`)
+* **Primary modality (M1):** **PPG** (photoplethysmography) is designated as the **primary** signal modality for evaluating the Hilbert-envelope `CV` index against reference ECG `RMSSD`.
+* **Band-pass filter (PPG):** `0.5–5.0 Hz` zero-phase Butterworth (removing baseline wander and high-frequency EMG/motion noise).
+* **EEG exclusion from primary `r`:** Consumer dry-EEG channels are **excluded** from the primary `CV`–`RMSSD` correlation pool and, if recorded, must be analyzed strictly as a **separate exploratory sub-cohort** due to distinct physiological origin and EMG contamination.
+
+### 2. Windowing, Overlap & State Hysteresis
+* **Primary analysis windows:** **60-second non-overlapping epochs** across the cognitive task and recovery segments.
+* **Resting baseline reference:** **5-minute resting block** (consistent with Task Force ESC/NASPE 1996 standards for HRV validation).
+* **Hysteresis (`FULL ↔ LIMITED`):** Minimum dwell time of **2 consecutive windows** (or equivalent smoothing window) before transitioning states to prevent boundary flapping.
+
+### 3. Dual-Sensor Synchronization & Drift Limit
+* **Synchronization method:** **Lab Streaming Layer (LSL)** common timestamp stream, or a mandatory **dual physical event marker** (shared start and end markers) recorded simultaneously on both reference ECG and index PPG sensors.
+* **Maximum tolerated drift:** **≤ 100 ms** cumulative clock drift across the 25-minute session.
+* **Exclusion/resync rule:** Sessions exceeding `100 ms` drift without verified linear drift correction are **excluded** from the primary analysis (logged transparently as instrumental loss, never counted as `CV` invalidation).
+
+### 4. Signal Quality (`SNR`), R-Peak Interpolation, Artifacts & Respiration
+* **Reference ECG sampling & interpolation:** At `≥ 250 Hz` (`4 ms` sample period), **cubic or parabolic interpolation** is applied around detected R-peaks to reduce quantization error in `R–R` intervals prior to `RMSSD` computation.
+* **Operational `SNR ≥ 30 dB`:** Computed in-band (`0.5–40 Hz` for reference ECG; `0.5–5.0 Hz` for index PPG) as $10 \log_{10}(P_{\text{signal}} / P_{\text{noise}})$ over each epoch. Sensitivity analyses will explicitly report whether excluded low-SNR epochs cluster disproportionately during peak cognitive load.
+* **Artifact & ectopic beat threshold:** Automated R–R artifact detection with cubic-spline interpolation; any epoch requiring **> 5 % corrected beats** is excluded from primary analysis.
+* **Respiratory monitoring:** M1 records **spontaneous breathing** (with observational respiratory rate logging where available) to control for respiratory sinus arrhythmia (RSA) confounding. *(Note: `CLINICAL-BRIDGE.md` Module 1's `5.5 breaths/min` figure refers to an optional paced-breathing exercise, not the M1 concurrent-validity baseline.)*
+
+### 5. Standardized Cognitive Task, NASA-TLX & Pre-Session Controls
+* **Single standardized task (10 min):** Computerized **N-back** task (alternating 2-back / 3-back difficulty blocks to mitigate ceiling/floor effects).
+* **NASA-TLX timing:** Administered immediately **within 2 minutes** following task completion.
+* **Pre-session controls:** Logged self-report of **caffeine/stimulant intake** (requested abstinence ≥ 4 h), **sleep duration/quality** in the preceding 24 h, and **prior nicotine/vigorous exercise** (≥ 2 h).
+
+### 6. A Priori Power, Repeated-Measures Statistics & Bland–Altman Margins
+* **A priori sample size justification:** Targeting `α = 0.05` (two-sided), `1 − β = 0.80`, null hypothesis $r_0 = 0.30$ vs. alternative $r_1 = 0.60$, requiring **≥ 30 participants** (pilot feasibility) and **≥ 50 evaluable participants** (confirmatory), with **15–20 % over-recruitment** to absorb dropouts and low-SNR exclusions.
+* **Repeated-measures independence:** Pooled naive Pearson/Spearman correlation and standard Bland–Altman over multiple windows from the same participant are **prohibited**. Primary inference uses **subject-level aggregated correlations** and/or **repeated-measures Bland–Altman / multilevel correlation** accounting for within-subject clustering.
+* **Quantitative Bland–Altman LoA criterion (z-scored):** After z-score normalization of `CV` and `RMSSD`, **Limits of Agreement (LoA) within ±1.0 SD** represent acceptable concordance; **LoA exceeding ±1.5 SD** triggers pre-registered rejection of `CV` as exhibiting *clinically unacceptable dispersion*.

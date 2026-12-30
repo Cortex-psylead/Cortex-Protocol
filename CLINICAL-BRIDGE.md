@@ -100,3 +100,18 @@ To address documented concerns among mental health practitioners regarding AI sy
 2. **Non-Diagnostic Operational Scope:** `CDI` alerts and operational regulation states (`SAFE`, `WARNING`, `BLOCKED`) are strictly interaction-safety and cognitive-load heuristics. They SHALL NOT be presented or interpreted as clinical diagnoses, psychiatric assessments, or substitutes for licensed human clinical judgment.
 3. **Human-Governed Clinical Thresholds:** Safety margins and intervention rules remain under explicit clinical governance and CANNOT be dynamically relaxed or overridden by the AI agent to prolong user engagement.
 4. **Epistemic Transparency & Revocable Consent:** Unvalidated proxy metrics (`CV` vs. `RMSSD`) are explicitly flagged pending Milestone 1 validation, and dynamic consent (`ETHOS`) suspends high-stakes requests during autonomic dysregulation while guaranteeing single-action user revocation.
+
+---
+
+## M1 Operational Alignment & Reference Addenda
+
+> **Scope Alignment (`PR #53`):**
+> * **Primary vs. Exploratory States:** In **M1** concurrent-validity testing, primary classification analysis is scoped strictly to **`FULL ↔ LIMITED`** (healthy adult cohort). The **`NONE`** state remains **exploratory** due to expected class imbalance, superseding legacy 3-state evaluation phrasing in Module 3.
+> * **Primary Signal Modality:** **M1** evaluates **`CV`** strictly on **PPG** (`0.5–5.0 Hz` band-pass). EEG acquisition is separated into an optional exploratory cohort and is not pooled with PPG.
+> * **Breathing Protocol Distinction:** The `5.5 breaths/min` figure in Module 1 applies solely to optional paced-breathing calibration/interventions; **M1** uses **spontaneous breathing** with observational respiratory rate control (see [`docs/RESEARCH-PROPOSAL-M1.md`](docs/RESEARCH-PROPOSAL-M1.md)).
+> * **Normative Crosswalk:** For full regulatory mapping including **UNESCO Recommendation on the Ethics of Neurotechnology (Nov 2025)**, see [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md).
+
+### Reference Addenda (Cited in Module 3)
+* **Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996).** *Heart rate variability: Standards of measurement, physiological interpretation, and clinical use.* Circulation, 93(5), 1043–1065.
+* **Shaffer, F., & Ginsberg, J. P. (2017).** *An overview of heart rate variability metrics and norms.* Frontiers in Public Health, 5, 258.
+* **UNESCO (2025).** *Recommendation on the Ethics of Neurotechnology.* 43rd General Conference, November 2025.
