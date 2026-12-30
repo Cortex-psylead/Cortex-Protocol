@@ -15,29 +15,36 @@ Nobody needs to understand TLS cryptography to recognize the padlock in a browse
 
 It keeps the complexity under the hood and reduces access to one human decision: *which app wants to know something about my state, for what purpose, and for how long.*
 
-* **Closed by default:** Zero biological telemetry or state inference leaves your device unless you explicitly open a temporary gate.
+* **Closed by default:** No body data or guesses about your state leave your device unless you explicitly open a temporary permission.
 * **Minimum answers, not raw biometrics:** Apps receive the minimum necessary response—never your raw signal stream.
 * **Human-facing simplicity:** Three everyday states (*Closed*, *Just-in-time*, *Protective pause*) replace cryptographic jargon.
 * **Built for neurorights adoption:** Grounded in clinical psychology and neuropsychology, designed to be cited by universities, ethics committees, regulators, and privacy-first AI apps—even without specialized hardware (**Profile 0**).
+
+### Where to Start (By Role)
+* **Psychology, law, ethics, or non-technical reader:** Read **Overview** → [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md) → [`docs/INSTITUTIONAL-KIT.md`](docs/INSTITUTIONAL-KIT.md).
+* **Developer or app integrator:** Jump to **Quick Start** and [`STANDARD.md`](STANDARD.md).
+* **Research lab planning hardware validation (`M1`):** See [`docs/RESEARCH-PROPOSAL-M1.md`](docs/RESEARCH-PROPOSAL-M1.md) and [`CLINICAL-BRIDGE.md`](CLINICAL-BRIDGE.md).
 
 ### The Ecosystem
 
 * **Institutional Adoption Kit:** [`docs/INSTITUTIONAL-KIT.md`](docs/INSTITUTIONAL-KIT.md) — Self-service MoU template, IRB/CEI checklist, and Profile 0 adoption registry.
 
 * **Normative & Standards Alignment:** [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md) — Crosswalk mapping UNESCO (2021 & 2025), neural-data laws, and complementary IEEE standards.
-* **Cortex Protocol (`main`):** Active M0/M1 technical specification and **Profile 0** baseline for neurorights compliance.
+* **Cortex Protocol (`main`):** Active M0/M1 technical specification and **Profile 0** baseline for neurorights alignment.
 * **[OpenCare-Consent](https://github.com/Cortex-psylead/OpenCare-Consent) (`OCC-SPEC-001`):** Practical, modular, revocable informed consent templates and schemas.
 * **[Cognitive-Sovereignty-Charter](https://github.com/Cortex-psylead/Cognitive-Sovereignty-Charter) (`CPL-DOC-001`):** Foundational ethical and legal principles on cognitive neutrality and sovereignty.
 
 ### Scope Split: Active Core vs. Long-Term Vision
-* **Active Core (Adoptable Today):** Local gate (SAL Phase A/B), Clinical Bridge, simplified ETHOS, and Profile 0 compliance.
+* **Active Core (Adoptable Today):** Local permission gate (SAL Phase A/B under the hood), safety-boundary rules (Clinical Bridge), simplified dynamic consent (ETHOS), and Profile 0 baseline.
 * **Long-Term / Exploratory Vision:** Full Pentagon modules (`LIMES`, `KEROS`, `AGORA`, `MNEME`, and `Judicial Kill Switch`) live in [`docs/exploratory/FUTURE-ARCHITECTURE.md`](docs/exploratory/FUTURE-ARCHITECTURE.md). They are **not required** to adopt or implement Cortex Protocol today.
 
 > **Project Scope & Current Status:** This repository contains a functional reference implementation (`Milestone 0`) validated with synthetic signals and unit tests. Real-hardware biometric validation (`Milestone 1`) is currently specified as an open research protocol and has not yet been empirically executed.
 
 ---
 
-## Core Architectural Components
+## Core Architectural Components *(For Developers & Implementers)*
+
+> **Non-technical reader?** You can skip this section and go straight to [`docs/INSTITUTIONAL-KIT.md`](docs/INSTITUTIONAL-KIT.md) or [`docs/ALIGNMENT.md`](docs/ALIGNMENT.md). The terms below explain how the gate works under the hood.
 
 ### 1. Sovereignty Abstraction Layer (SAL)
 Enforces strict local boundary control so raw neurophysiological frames never leave the user's device or reach the AI model:
