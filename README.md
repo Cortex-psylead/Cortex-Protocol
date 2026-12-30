@@ -4,7 +4,7 @@
 
 [![Status: RFC Draft](https://img.shields.io/badge/Status-RFC_v0.3.0_Draft-blue.svg)](STANDARD.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
-[![Tests: 23 Passing](https://img.shields.io/badge/Tests-23_Passing-brightgreen.svg)](tests/test_cognitive_shield.py)
+[![Tests: 53 Passing](https://img.shields.io/badge/Tests-53_Passing-brightgreen.svg)](tests/test_cognitive_shield.py)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25031284.svg)](https://doi.org/10.5281/zenodo.25031284)
 
 ## Overview
