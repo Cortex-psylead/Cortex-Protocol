@@ -71,7 +71,7 @@ def test_invalid_inputs_and_sanitization(tmp_path: Path) -> None:
 
 
 def test_overwrite_pause_opacity_and_rotation(tmp_path: Path) -> None:
-    gate = Profile0Gate(tmp_path / "audit.jsonl", max_log_bytes=200)
+    gate = Profile0Gate(tmp_path / "audit.jsonl")
     closed = gate.request_state("app-a")
     gate.grant_permission("app-a", purpose="focus", ttl_seconds=60)
     wrong = gate.request_state("app-b")
@@ -81,6 +81,7 @@ def test_overwrite_pause_opacity_and_rotation(tmp_path: Path) -> None:
     assert len(rev) == 1 and rev[0]["reason"] == "replaced_by_new_grant"
     gate.set_protective_pause(True)
     assert closed == wrong == gate.request_state("app-b") == gate.request_state("app-a")
+    rot = Profile0Gate(tmp_path / "rot.jsonl", max_log_bytes=200)
     for _ in range(10):
-        gate.request_state("app-a")
-    assert (tmp_path / "audit.jsonl.1").exists()
+        rot.request_state("app-a")
+    assert (tmp_path / "rot.jsonl.1").exists()
