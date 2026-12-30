@@ -37,11 +37,11 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 
 ### 3.2 Instruments and Variables
 * **Reference Standard (`RMSSD`):** Beat-to-beat R–R intervals acquired via research-grade ECG or validated chest-strap sensor ($\ge 250\text{ Hz}$ sampling rate), processed per ESC/NASPE Task Force guidelines.
-* **Index Metric (`CV`):** Envelope coefficient of variation (`std / mean`) computed locally via the Cortex SAL pipeline from parallel PPG/EEG acquisition.
-* **Control Covariates:** Age, biological sex, time of day, recent caffeine/stimulant intake, subjective cognitive workload (NASA-TLX), and signal-to-noise ratio ($\text{SNR} \ge 30	ext{ dB}$).
+* **Index Metric (`CV`):** Envelope coefficient of variation (`std / mean`) computed locally via the Cortex SAL pipeline from primary **PPG** acquisition (`0.5–5.0 Hz` band-pass). *(Optional EEG recordings form a separate exploratory cohort and are never pooled with PPG.)*
+* **Control Covariates:** Age, biological sex, time of day, recent caffeine/stimulant intake, subjective cognitive workload (NASA-TLX), and signal-to-noise ratio ($\text{SNR} \ge 30\text{ dB}$).
 
 ### 3.3 Experimental Procedure
-1. **Calibration & Signal Quality Check (5 min):** Verify sensor contact, $\text{SNR} \ge 30	ext{ dB}$, and clock synchronization.
+1. **Calibration & Signal Quality Check (5 min):** Verify sensor contact, $\text{SNR} \ge 30\text{ dB}$, and clock synchronization.
 2. **Resting Baseline (5 min):** Seated, eyes open, spontaneous breathing.
 3. **Cognitive Load / Human–AI Interaction Task (10 min):** Standardized attention/working-memory or AI-assisted decision task inducing mild-to-moderate cognitive load.
 4. **Recovery Period (5 min):** Post-task autonomic recovery recording.
@@ -90,11 +90,22 @@ However, using a locally computed envelope `CV` from consumer-grade sensors as a
 * **Respiratory monitoring:** M1 records **spontaneous breathing** (with observational respiratory rate logging where available) to control for respiratory sinus arrhythmia (RSA) confounding. *(Note: `CLINICAL-BRIDGE.md` Module 1's `5.5 breaths/min` figure refers to an optional paced-breathing exercise, not the M1 concurrent-validity baseline.)*
 
 ### 5. Standardized Cognitive Task, NASA-TLX & Pre-Session Controls
-* **Single standardized task (10 min):** Computerized **N-back** task (alternating 2-back / 3-back difficulty blocks to mitigate ceiling/floor effects).
+* **Single standardized task (10 min):** Computerized **N-back** task using **counterbalanced block order across participants** assigned by participant ID (`ABBA`: 2–3–3–2 vs. `BAAB`: 3–2–2–3), with a fixed brief instruction/rest pause between blocks to separate difficulty from fatigue.
 * **NASA-TLX timing:** Administered immediately **within 2 minutes** following task completion.
 * **Pre-session controls:** Logged self-report of **caffeine/stimulant intake** (requested abstinence ≥ 4 h), **sleep duration/quality** in the preceding 24 h, and **prior nicotine/vigorous exercise** (≥ 2 h).
 
 ### 6. A Priori Power, Repeated-Measures Statistics & Bland–Altman Margins
-* **A priori sample size justification:** Targeting `α = 0.05` (two-sided), `1 − β = 0.80`, null hypothesis $r_0 = 0.30$ vs. alternative $r_1 = 0.60$, requiring **≥ 30 participants** (pilot feasibility) and **≥ 50 evaluable participants** (confirmatory), with **15–20 % over-recruitment** to absorb dropouts and low-SNR exclusions.
+* **A priori sample size justification:** Targeting `α = 0.05` (two-sided), `1 − β = 0.80`, null hypothesis $r_0 = 0.30$ vs. alternative $r_1 = 0.60$, requiring **≥ 30 participants** (pilot feasibility) and **≥ 57 evaluable participants** (confirmatory; Fisher $z$ calculation: $z(0.30) \approx 0.310$, $z(0.60) \approx 0.693$, $\Delta z \approx 0.384$, $n \approx 56.33 \rightarrow 57$), corresponding to **68–72 recruited** with **15–20 % over-recruitment** to absorb dropouts and low-SNR exclusions. *(Note: this power calculation applies to the Fisher $z$ correlation test; 95 % confidence intervals around Bland–Altman LoA will be reported with their empirical precision rather than treated as an independently powered test.)*
 * **Repeated-measures independence:** Pooled naive Pearson/Spearman correlation and standard Bland–Altman over multiple windows from the same participant are **prohibited**. Primary inference uses **subject-level aggregated correlations** and/or **repeated-measures Bland–Altman / multilevel correlation** accounting for within-subject clustering.
-* **Quantitative Bland–Altman LoA criterion (z-scored):** After z-score normalization of `CV` and `RMSSD`, **Limits of Agreement (LoA) within ±1.0 SD** represent acceptable concordance; **LoA exceeding ±1.5 SD** triggers pre-registered rejection of `CV` as exhibiting *clinically unacceptable dispersion*.
+* **Quantitative Bland–Altman LoA criterion (z-scored):** After z-score normalization of `CV` and `RMSSD`, **Limits of Agreement (LoA) within ±1.0 SD** represent acceptable concordance; **LoA exceeding ±1.5 SD** triggers pre-registered rejection of `CV` as exhibiting *clinically unacceptable dispersion*; values in the **grey zone (±1.0 SD < LoA ≤ ±1.5 SD)** are classified as **indeterminate / conditional** (not approved for autonomous use; requires recalibration and replication with certified cardiac reference sensors).
+
+## References
+
+* **Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996).** *Heart rate variability: Standards of measurement, physiological interpretation, and clinical use.* Circulation, 93(5), 1043–1065.
+* **Shaffer, F., & Ginsberg, J. P. (2017).** *An overview of heart rate variability metrics and norms.* Frontiers in Public Health, 5, 258.
+* **UNESCO (2025).** *Recommendation on the Ethics of Neurotechnology.* 43rd General Conference, November 2025.
+* **Hart, S. G., & Staveland, L. E. (1988).** *Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research.* Advances in Psychology, 52.
+* **Kirchner, W. K. (1958).** *Age differences in short-term retention of rapidly changing information.* Journal of Experimental Psychology, 55(4).
+* **Swartz Center for Computational Neuroscience (SCCN), UC San Diego.** *Lab Streaming Layer (LSL) — Documentation and time-synchronization specification.*
+
+*(Verify exact page ranges and DOIs for Hart & Staveland, Kirchner, and LSL prior to formal CEI or journal submission.)*
