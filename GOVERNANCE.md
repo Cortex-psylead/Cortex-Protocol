@@ -58,7 +58,7 @@ But governance is not a complete solution. This document is explicit about what 
 **Composition:** Legal professionals specializing in health data law, AI regulation, and digital rights.
 
 **Authority:**
-- Legal certification that CCMs comply with applicable law
+- Advisory legal review of CCM documentation against identified regulatory risks; does not replace local counsel certification
 - Review of DISCLAIMER and USER-DATA-MODEL for jurisdictional accuracy
 - Advisory opinions on regulatory developments
 - Annual review of the operator risk model (Section 5)
@@ -69,7 +69,7 @@ But governance is not a complete solution. This document is explicit about what 
 
 ### Third-Party Adoption Without Capture
 
-Universities, independent apps, ethics committees, and regulators can adopt **Profile 0** without ceding control or entering commercial agreements. Adopting the open specification provides verifiable neurorights compliance, transparent local auditability, and user trust differentiation while remaining strictly non-capturable under the protocol's anti-capture rules.
+Universities, independent apps, ethics committees, and regulators can adopt **Profile 0** without ceding control or entering commercial agreements. Adopting the open specification supports technical alignment with emerging neurorights principles (not a formal legal compliance certification), transparent local auditability, and user trust differentiation while remaining strictly non-capturable under the protocol's anti-capture rules.
 
 > **White Branch Transition Goal:** Prior to declaring `v1.0.0` (or upon formal initiation of M1 multi-site validation), the White Branch aims to incorporate at least **two independent peer reviewers** (clinical/ethics and technical audit roles) to transition away from single-maintainer stewardship.
 
@@ -145,6 +145,9 @@ To prevent the full Governance Node threshold (Subcommittees A + B + GPG infrast
 * **Authorized scope:** Running **Profile 0** pilots, executing **`docs/RESEARCH-PROPOSAL-M1.md`** (or local replication studies), and providing independent peer critique of clinical/ethical thresholds.
 * **Unchanged safeguards:** All **Anti-Capture Provisions** remain mandatory—no commercial funding from neurotech/AI vendors, no cloud egress of raw biometrics, and transparent annual disclosure of funding sources.
 * **Path to Full Node:** Pilot status is valid for **12 months** (renewable once). Transition to full Governance Node status requires adding Subcommittee B and registering an institutional GPG signing key.
+* **Conflict-of-interest disclosure:** Lead reviewer must submit a signed conflict-of-interest and funding-independence declaration prior to Pilot status activation (and upon any funding change).
+* **Suspension & revocation:** Pilot status is automatically suspended or revoked if undisclosed commercial funding from neurotech/AI vendors is introduced, funding independence ceases, or Anti-Capture safeguards are breached.
+* **Voting & quorum boundary:** Pilot / M1 Collaborator Nodes hold **no binding vote** to amend **Anti-Capture Provisions** and do **not** count toward the `≥ 2 active Governance Nodes` quorum required to modify them.
 * **How to initiate:** Open a GitHub Issue labeled `[Pilot-Node-Application]` with: (1) institution/department, (2) lead reviewer affiliation, (3) planned scope (`Profile 0` pilot and/or `M1`), and (4) funding independence statement.
 
 ## How to Become a Governance Node
