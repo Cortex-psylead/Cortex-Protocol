@@ -53,16 +53,16 @@ The Clinical Drift Index's Coherency Index (CV = std/mean of the Hilbert-transfo
 
 ### Proposed Validation Protocol
 
-**Population:** Healthy adult volunteers, resting/seated conditions. Illustrative minimum n=30 for an initial pilot correlation (comparable to published wearable-vs-reference HRV validation studies); a fully powered confirmatory study (target n≥50, exact figure pending formal power calculation) is the Milestone 1 objective. **Sample size and success criteria below are a proposed starting point, not a finalized protocol** — they require sign-off from a clinical/biostatistics collaborator before use in any IRB-equivalent submission (see GOVERNANCE.md, Transitional Governance note).
+**Population:** Healthy adult volunteers, resting/seated conditions. Illustrative minimum n=30 for an initial pilot correlation (comparable to published wearable-vs-reference HRV validation studies); a fully powered confirmatory study (target n ≥ 57 evaluable, 68–72 recruited with 15–20 % over-recruitment; two-sided Fisher z test at α = 0.05, 1 − β = 0.80, r0 = 0.30 vs. r1 = 0.60) is the Milestone 1 objective. **Sample size and success criteria below are a proposed starting point, not a finalized protocol** — they require sign-off from a clinical/biostatistics collaborator before use in any IRB-equivalent submission (see GOVERNANCE.md, Transitional Governance note).
 
 **Reference (gold-standard) signal:** Simultaneous R-R interval acquisition via a research-grade chest strap (e.g., Polar H10) or clinical ECG, computing true RMSSD per Task Force ESC/NASPE (1996) methodology.
 
-**Test signal:** CORTEX pipeline's Hilbert-envelope CV, computed in parallel from EEG or PPG session data on BrainFlow-supported hardware (OpenBCI Cyton, Muse 2).
+**Test signal:** CORTEX pipeline's Hilbert-envelope CV, computed in parallel from **PPG** session data (`0.5–5.0 Hz` band-pass) on BrainFlow-supported hardware (OpenBCI Cyton, Muse 2). *(Any optional EEG cohort is exploratory and analyzed separately, never pooled with PPG.)*
 
 **Metrics:**
 - Pearson/Spearman correlation between session-level CV and session-level RMSSD.
 - Bland-Altman agreement analysis.
-- Sensitivity/specificity of CV-derived polyvagal state classification (ventral/sympathetic/dorsal) against RMSSD-derived reference thresholds.
+- Primary classification analysis focuses on binary **`FULL ↔ LIMITED`** transitions against RMSSD-derived reference thresholds in healthy adults; legacy 3-state labels (*ventral/sympathetic/dorsal*) and **`NONE`** classification remain **exploratory** due to expected class imbalance.
 
 **Illustrative success criterion:** r ≥ 0.6 (moderate-to-strong correlation) as a starting bar for continued use of CV as an RMSSD proxy in the Clinical Bridge. This threshold itself requires White Branch / Governance Node approval *before* the study runs, not after.
 
